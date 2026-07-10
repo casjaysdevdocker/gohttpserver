@@ -19,8 +19,8 @@ dockermgr update gohttpserver
 ## Install and run container
   
 ```shell
-dockerHome="/var/lib/srv/$USER/docker/casjaysdevdocker/gohttpserver/gohttpserver/latest/rootfs"
-mkdir -p "/var/lib/srv/$USER/docker/gohttpserver/rootfs"
+dockerHome="/srv/$USER/docker/casjaysdevdocker/gohttpserver/gohttpserver/latest/rootfs"
+mkdir -p "/srv/$USER/docker/gohttpserver/rootfs"
 git clone "https://github.com/dockermgr/gohttpserver" "$HOME/.local/share/CasjaysDev/dockermgr/gohttpserver"
 cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/gohttpserver/rootfs/." "$dockerHome/"
 docker run -d \
@@ -47,8 +47,8 @@ services:
       - TZ=America/New_York
       - HOSTNAME=gohttpserver
     volumes:
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/gohttpserver/gohttpserver/latest/rootfs/data:/data:z"
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/gohttpserver/gohttpserver/latest/rootfs/config:/config:z"
+      - "/srv/$USER/docker/casjaysdevdocker/gohttpserver/gohttpserver/latest/rootfs/data:/data:z"
+      - "/srv/$USER/docker/casjaysdevdocker/gohttpserver/gohttpserver/latest/rootfs/config:/config:z"
     ports:
       - 80:80
     restart: always
